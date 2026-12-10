@@ -8,6 +8,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EventService {
@@ -16,14 +17,18 @@ public class EventService {
             new Organizer(
                     1,
                     "Pan Janusz",
+                    "janusz",
                     "Organizator wykładów z informatyki",
-                    "janusz@university.edu"
+                    "janusz@university.edu",
+                    "janusz"
             ),
             new Organizer(
                     2,
                     "Pani Anna",
+                    "ania",
                     "Organizatorka wydarzeń naukowych",
-                    "anna@university.edu"
+                    "anna@university.edu",
+                    "ania"
             )
     ));
 
@@ -69,5 +74,12 @@ public class EventService {
         return events.stream()
                 .filter(event -> event.organizerId() == organizerId)
                 .toList();
+    }
+
+    public Optional<Organizer> getOrganizerByLoginAndPassword(String login, String password) {
+        return this.organizers.stream()
+                .filter(o -> o.login().equals(login))
+                .filter(o -> o.password().equals(password))
+                .findFirst();
     }
 }
